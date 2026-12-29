@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Safe to send?</title>
+<meta name="claude:search" content="A one-minute game about pricing electronics jobs. The player checks eight parts in a quote and decides for each one: send it, or stop and check the price. At the end it shows how much profit is left, why each line was safe or risky with market sources, and what a sales team would learn. Dark brown stage with large drawn components and two big buttons. Also known as a quote quiz or swipe game for contract manufacturers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#1e0500;color:#f3ebe7;font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:22px max(16px,4vw) 60px}
+h1,h2,p,ol,ul{margin:0}h1{font-size:clamp(40px,9vw,64px);line-height:1;font-weight:700}h2{font-size:24px;line-height:1.2;margin:34px 0 12px}
+a{color:#c9b0ff}button,input{font:inherit;border-radius:12px}
+button{min-height:56px;padding:12px 22px;border:2px solid #ece4e0;background:transparent;color:#ece4e0;font-weight:700;cursor:pointer}
+button.go{background:#9b6bff;border-color:#9b6bff;color:#160500}button.send{background:#ece4e0;color:#1e0500}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.soft{color:#d3bfb6}.small{font-size:14px;color:#c4aea5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.board{width:100%;height:auto;display:block;margin:20px 0 22px;border-radius:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.row button{flex:1 1 200px}
+</style>
+<section id="intro">
+<h1>Safe to send?</h1>
+<svg class="board" viewBox="0 0 720 300" role="img" aria-label="A circuit board with one part marked with a question mark"><rect width="720" height="300" fill="#33130a"/><rect x="60" y="40" width="600" height="220" rx="14" fill="#5b3fa8"/><rect x="60" y="238" width="600" height="22" rx="11" fill="#432c82"/><g stroke="#8f74dc" stroke-width="5" fill="none"><path d="M120 90h110v60h70M120 200h150v-30h30M420 130h70V90h110M420 170h90v40h90M360 200v40M330 100V60"/></g><g fill="#ece4e0"><circle cx="120" cy="90" r="10"/><circle cx="120" cy="200" r="10"/><circle cx="600" cy="90" r="10"/><circle cx="600" cy="210" r="10"/></g><g fill="#c9bdb7"><path d="M284 112h20v10h-20zM284 134h20v10h-20zM284 156h20v10h-20zM284 178h20v10h-20zM416 112h20v10h-20zM416 134h20v10h-20zM416 156h20v10h-20zM416 178h20v10h-20z"/></g><rect x="300" y="96" width="120" height="108" rx="8" fill="#1e0500"/><path d="M300 180h120v16a8 8 0 0 1-8 8H308a8 8 0 0 1-8-8z" fill="#0e0200"/><text x="360" y="176" text-anchor="middle" font-size="76" font-weight="700" fill="#ece4e0" font-family="Schibsted Grotesk,system-ui,sans-serif">?</text><g><rect x="180" y="64" width="56" height="24" rx="5" fill="#d9a066"/><rect x="180" y="64" width="12" height="24" rx="4" fill="#ece4e0"/><rect x="224" y="64" width="12" height="24" rx="4" fill="#ece4e0"/><rect x="500" y="150" width="60" height="26" rx="4" fill="#1e0500"/><rect x="500" y="150" width="12" height="26" rx="4" fill="#ece4e0"/><rect x="548" y="150" width="12" height="26" rx="4" fill="#ece4e0"/></g></svg>
+<p>You price jobs at an electronics factory. A customer wants <b>1,000 circuit boards</b>, and your quote is nearly ready. You plan to make <b>€5,000</b>.</p>
+<p style="margin-top:12px">Some of your part prices are out of date. Send one of those and you pay the difference. Check a good one and you waste 20 minutes.</p>
+<div class="row"><button class="go" id="play">Play: 8 parts, 60 seconds</button><button id="calm">Play without the clock</button></div>
+</section>
+
+<style>
+.hud{display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.time{height:10px;border-radius:5px;background:#4a2318;overflow:hidden}.time i{display:block;height:100%;background:#9b6bff;width:100%}
+.part{background:#ece4e0;color:#1e0500;border-radius:18px;padding:22px;margin-top:16px}
+.part svg{display:block;width:min(100%,240px);height:150px;margin:0 auto 10px}
+.part h2{margin:0;font-size:28px}.part .what{color:#5d4037}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:14px 0 0;border-top:1px solid #cbbab1;padding-top:14px}
+.facts dt{color:#5d4037}.facts dd{margin:0;font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.pick button{min-height:68px;font-size:19px}
+</style>
+<section id="game" hidden>
+<div class="hud"><span id="count"></span><span id="clock"></span></div><div class="time" id="bar"><i id="fill"></i></div>
+<div class="part"><div id="pic"></div><h2 id="pname" tabindex="-1"></h2><p class="what" id="pwhat"></p>
+<dl class="facts"><dt>Your price</dt><dd id="pprice"></dd><dt>Price date</dt><dd id="pdate"></dd><dt>Note</dt><dd id="pnote"></dd></dl></div>
+<div class="pick"><button class="send" id="send">Send it</button><button class="go" id="stop">Stop and check</button></div>
+</section>
+
+<style>
+.big{font-size:clamp(54px,14vw,92px);line-height:1;font-weight:700;margin-top:6px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-top:1px solid #5a3328}
+.line b{font-size:18px}.line .v{font-weight:700;text-align:right}.line p{grid-column:1/-1;color:#d3bfb6;font-size:16px}
+.bad{color:#ff9d80}.good{color:#cdb6ff}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f label{font-size:15px;color:#d3bfb6}
+.f input{width:100%;margin-top:5px;min-height:50px;padding:10px 12px;border:1px solid #7b594d;background:#33130a;color:#fff;font-size:16px}
+.lead{background:#ece4e0;color:#1e0500;border-radius:18px;padding:22px;margin-top:16px}.lead h3{margin:0 0 8px;font-size:21px}.lead p+p{margin-top:8px}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="end" hidden>
+<p id="verdict" class="soft"></p><div class="big" id="left"></div><p id="sub"></p>
+<div class="row"><button class="go" id="again">Play again</button></div>
+<h2>What happened to each part</h2><div id="lines"></div>
+<h2>Challenge your team</h2>
+<p class="soft" style="margin-bottom:14px">Test version: nothing you type here is saved or sent.</p>
+<div class="f"><label for="firm">Your company<input id="firm" autocomplete="organization" value="Example Electronics"></label><label for="quotes">Quotes you send each month<input id="quotes" type="number" min="0" max="5000" inputmode="numeric" value="40"></label></div>
+<div class="lead"><h3>What the sales team would see</h3><p id="lead1"></p><p id="lead2"></p><p id="lead3"></p></div>
+<h2>Where the facts come from</h2>
+<p class="small">The job, the part prices and the €5,000 are made up for the game. The price changes are real forecasts and announcements reported by TrendForce, a market research firm. A forecast is not a guarantee. The rules for "call this week" are our own assumption.</p>
+</section>
+<p class="small" style="margin-top:34px">Version 1, 29 December 2026. A candidate project by Anurag Khosla for a product marketing challenge, not an official Luminovo page.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const eur=n=>"€"+n.toLocaleString("en-GB");
+const chip=(t,c)=>`<svg viewBox="0 0 240 150" aria-hidden="true"><g fill="#9c8d86">${[0,1,2,3,4].map(i=>`<rect x="${58+i*28}" y="14" width="12" height="122" rx="2"/>`).join("")}</g><rect x="42" y="32" width="156" height="86" rx="8" fill="${c}"/><path d="M42 100h156v10a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z" fill="#000" opacity=".28"/><circle cx="58" cy="48" r="5" fill="#ece4e0" opacity=".7"/><text x="120" y="84" text-anchor="middle" font-size="24" font-weight="700" fill="#ece4e0" font-family="Schibsted Grotesk,system-ui,sans-serif">${t}</text></svg>`;
+const block=c=>`<svg viewBox="0 0 240 150" aria-hidden="true"><rect x="50" y="42" width="140" height="66" rx="8" fill="${c}"/><path d="M50 88h140v12a8 8 0 0 1-8 8H58a8 8 0 0 1-8-8z" fill="#000" opacity=".18"/><rect x="50" y="42" width="30" height="66" rx="8" fill="#b9aca5"/><rect x="160" y="42" width="30" height="66" rx="8" fill="#b9aca5"/></svg>`;
+const box=`<svg viewBox="0 0 240 150" aria-hidden="true"><path d="M40 52 120 20l80 32-80 32z" fill="#b9aca5"/><path d="M40 52v52l80 34V84z" fill="#8d7d76"/><path d="M200 52v52l-80 34V84z" fill="#6d5d56"/><circle cx="120" cy="52" r="7" fill="#6d5d56"/></svg>`;
+// loss: what it costs on 1,000 boards if you send it. 0 means it was safe.
+const PARTS=[
+ {n:"Resistor",w:"A tiny, very common part",p:"€0.01 each",d:"Last week",k:"Supplier has enough in stock for this job",g:block("#1e0500"),loss:0,why:"Recent price, stock in hand. Safe."},
+ {n:"Memory chip",w:"Holds data while the product is on (DRAM)",p:"€6.00 each",d:"25 September",k:"No price hold",g:chip("DRAM","#1e0500"),loss:900,why:"Contract prices were forecast to rise 10 to 15% in the last quarter of 2026. At 15%, that is €0.90 on every board.",s:"https://omegagti.com/insights-dram-growth-moderates",st:"TrendForce forecast of 30 September 2026, reported by Omega GTI",ask:"How many of your open quotes still carry a September memory price?"},
+ {n:"Metal housing",w:"The case around the board",p:"€3.20 each",d:"July",k:"Your contract fixes this price until June",g:box,loss:0,why:"The price is old, but your contract protects it. Safe."},
+ {n:"Start-up memory",w:"Tells the product how to switch on (NOR Flash, 256Mb)",p:"€2.00 each",d:"June",k:"No price hold",g:chip("NOR","#432c82"),loss:2000,why:"Large versions of this chip were forecast to rise another 90 to 110% in the second half of 2026. At 100%, your €2 part costs €4.",s:"https://www.trendforce.com/presscenter/news/20260914-13235.html",st:"TrendForce, 14 September 2026",ask:"How many of your open quotes still carry a June price for start-up memory?"},
+ {n:"Storage chip",w:"Keeps data when the product is off (NAND Flash)",p:"€4.00 each",d:"20 September",k:"No price hold",g:chip("NAND","#1e0500"),loss:800,why:"Contract prices were forecast to rise 15 to 20% in the last quarter of 2026. At 20%, that is €0.80 on every board.",s:"https://omegagti.com/insights-dram-growth-moderates",st:"TrendForce forecast of 30 September 2026, reported by Omega GTI",ask:"Who rechecks storage prices between your quote and the order?"},
+ {n:"Standard capacitor",w:"Keeps the power steady",p:"€0.05 each",d:"Two weeks ago",k:"Arrives in 16 weeks. Customer needs boards in 26",g:block("#d9a066"),loss:0,why:"The wait sounds long, but 14 to 18 weeks was normal and it fits the plan. Safe.",s:"https://www.trendforce.com/news/2026/08/18/news-mlcc-lead-times-diverge-as-high-end-products-stretch-to-5-10-months-on-ai-demand-tightness-may-extend-into-2027/",st:"TrendForce News, 18 August 2026"},
+ {n:"Second memory chip",w:"Another DRAM chip",p:"€5.50 each",d:"Yesterday",k:"Supplier holds this price in writing until you order",g:chip("DRAM","#1e0500"),loss:0,why:"Memory is risky, but this price is held in writing. Safe."},
+ {n:"Samsung capacitor",w:"Handles more power in a small space",p:"€1.50 each",d:"July",k:"No price hold",g:block("#b5763a"),loss:450,why:"Samsung Electro-Mechanics raised these prices by 30% from 1 August. That is €0.45 on every board.",s:"https://www.trendforce.com/news/2026/07/29/news-samsung-electro-mechanics-lifts-mlcc-prices-30-starting-aug-1-taiyo-yuden-reportedly-eyes-sept-1-hike/",st:"TrendForce News, 29 July 2026",ask:"How do you find out when a supplier raises prices after you have quoted?"}];
+const PROFIT=5000,TIME=60;
+let i=0,picks=[],left=TIME,clock=true,timer=null,view="intro";
+const show=v=>{view=v;["intro","game","end"].forEach(x=>$(x).hidden=x!==v)};
+function part(){const p=PARTS[i];$("count").textContent=`Part ${i+1} of ${PARTS.length}`;$("pic").innerHTML=p.g;$("pname").textContent=p.n;$("pwhat").textContent=p.w;$("pprice").textContent=p.p;$("pdate").textContent=p.d;$("pnote").textContent=p.k}
+function tick(){$("clock").textContent=clock?left+" s":"No clock";$("bar").hidden=!clock;$("fill").style.width=left/TIME*100+"%"}
+function run(){clearInterval(timer);if(clock)timer=setInterval(()=>{left--;tick();if(left<=0){while(picks.length<PARTS.length)picks.push("late");finish()}},1000)}
+function begin(c){clock=c;i=0;picks=[];left=TIME;show("game");part();tick();run();scrollTo(0,0)}
+function choose(x){picks.push(x);i++;if(i>=PARTS.length)finish();else{part();$("pname").focus({preventScroll:true})}}
+function finish(){clearInterval(timer);show("end");draw();scrollTo(0,0)}
+function draw(){
+ const missed=PARTS.filter((p,k)=>p.loss&&picks[k]!=="stop"),waste=PARTS.filter((p,k)=>!p.loss&&picks[k]==="stop").length;
+ const lost=missed.reduce((a,p)=>a+p.loss,0),keep=PROFIT-lost;
+ $("verdict").textContent=lost===0?(waste?"Safe, but slower than it needed to be.":"A perfect quote."):keep<1500?"This job hardly pays any more.":"You won the job, but it pays less than you think.";
+ $("left").textContent=eur(keep);
+ $("sub").textContent=`left of your €5,000 profit. You missed ${missed.length} of 4 price traps${waste?` and lost ${waste*20} minutes checking good prices`:""}.${picks.includes("late")?" Time ran out, so the last parts went out unchecked.":""}`;
+ $("lines").replaceChildren(...PARTS.map((p,k)=>{const d=document.createElement("div");d.className="line";const stop=picks[k]==="stop";
+  const v=p.loss?(stop?["Caught","good"]:["Lost "+eur(p.loss),"bad"]):(stop?["20 min wasted","bad"]:["Right","good"]);
+  const b=document.createElement("b"),s=document.createElement("span"),t=document.createElement("p");b.textContent=p.n;s.textContent=v[0];s.className="v "+v[1];t.textContent=p.why+" ";
+  if(p.s){const a=document.createElement("a");a.href=p.s;a.target="_blank";a.rel="noopener";a.textContent=p.st;t.append(a)}
+  d.append(b,s,t);return d}));lead(missed,keep)}
+function lead(missed,keep){
+ missed=missed||PARTS.filter((p,k)=>p.loss&&picks[k]!=="stop");
+ const q=Math.max(0,Number($("quotes").value)||0),f=$("firm").value.trim()||"This company",worst=[...missed].sort((a,b)=>b.loss-a.loss)[0];
+ const go=q>=20&&missed.length?"Call this week.":q>=5?"Send a friendly email.":"Do not call yet.";
+ $("lead1").textContent=`${f} sends ${q} quotes a month and missed ${missed.length} of 4 price traps.`;
+ $("lead2").textContent="Next step: "+go;
+ $("lead3").textContent=worst?`First question to ask: "${worst.ask}"`:`First question to ask: "You caught everything. How long does that take you on a real 200-line quote?"`}
+$("play").onclick=()=>begin(true);$("calm").onclick=()=>begin(false);$("again").onclick=()=>begin(clock);
+$("send").onclick=()=>choose("send");$("stop").onclick=()=>choose("stop");
+addEventListener("keydown",e=>{if(view!=="game"||e.repeat)return;if(e.key==="ArrowLeft")choose("send");if(e.key==="ArrowRight")choose("stop")});
+["firm","quotes"].forEach(x=>$(x).addEventListener("input",()=>lead()));
+window.claude?.hot?.snapshot?.(()=>({view,i,picks,left,clock,firm:$("firm").value,quotes:$("quotes").value}));
+const boot=d=>{if(!d||!d.view)return;({i,picks,left,clock}=d);$("firm").value=d.firm;$("quotes").value=d.quotes;show(d.view);if(d.view==="game"){part();tick();run()}if(d.view==="end")draw()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
