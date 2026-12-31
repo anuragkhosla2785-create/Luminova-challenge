@@ -1,130 +1,172 @@
-// Story library. Every fact here comes from the linked Luminovo page, read on 29 December 2026.
-// To add a story: copy one block, change the facts, keep "proves" and "limits" honest.
+// 32 public Luminovo case study pages (30 companies). Facts: Anurag's case study repository, 31 December 2026.
+// Read again on the live page on 29 to 31 December: those with checked:1.
+// To add a story: copy one line, change the facts, keep the limit honest. No customer contact names here.
+// t = EMS (factory) or OEM (brand). r = region. z = number of people. i = industries, main one first.
+// p = buyer profiles it suits. g = worries it answers. e = evidence: S strong, M moderate, W weak.
+// who = first call sentence. en/de = result. len/lde = honest limit.
+const B = "https://luminovo.com/customers/case-studies/";
 const STORIES = [
-  {
-    id: "nova", name: "Nova Engineering", type: "EMS", region: "US", people: "600 people",
-    industries: ["industrial"], roles: ["operations", "sales"], tags: ["change", "speed"],
-    url: "https://luminovo.com/customers/case-studies/nova-engineering",
-    call: [
-      "Nova Engineering is a US contract manufacturer with 600 people, and they also hesitated to learn another tool.",
-      "Within three months of switching, their average quote response was down to two working days.",
-      "Could your team test it on one real part list and judge the result themselves?"
-    ],
-    proof: {
-      en: "Nova Engineering, a US contract manufacturer, had the same hesitation. Within three months of switching, their average quote response was down to two working days.",
-      de: "Nova Engineering, ein Elektronikfertiger aus den USA, war anfangs ebenso zurückhaltend. Innerhalb von drei Monaten nach dem Wechsel lag die durchschnittliche Antwortzeit auf Anfragen bei zwei Arbeitstagen."
-    },
-    limit: {
-      en: "To be fair, Nova was replacing older quoting software, so your start may look different.",
-      de: "Fairerweise: Nova hat eine ältere Kalkulationssoftware ersetzt, Ihr Start kann also anders aussehen."
-    },
-    proves: ["Two working days average quote response within three months of switching", "The first hesitation about a new tool faded"],
-    limits: ["How long the set-up took", "How slow quotes were before the switch", "That a team working from memory or Excel gets the same result"],
-    flags: ["Nova has 600 people. If the prospect is much smaller, ask customer success for a closer match."]
-  },
-  {
-    id: "omega", name: "Omega EMS", type: "EMS", region: "US", people: "over 185 people",
-    industries: ["industrial", "medical"], roles: ["sales", "operations"], tags: ["speed"],
-    url: "https://luminovo.com/customers/case-studies/omega-ems",
-    call: [
-      "Omega EMS in San Jose has over 185 people and promises customers a quote the same day.",
-      "Costing the parts for a quote now takes about 20 minutes, where it used to take several hours.",
-      "About 95% of the material work is automated and the exceptions go to a person, so where does your team lose the most time today?"
-    ],
-    proof: {
-      en: "Omega EMS in San Jose now costs the parts for a quote in about 20 minutes, down from several hours. About 95% of the material work is automated, and exceptions are flagged for a person.",
-      de: "Omega EMS in San Jose kalkuliert das Material für ein Angebot jetzt in rund 20 Minuten statt in mehreren Stunden. Etwa 95 % der Materialkalkulation laufen automatisch, Ausnahmen werden zur Prüfung markiert."
-    },
-    limit: {
-      en: "Omega focuses on new products and complex builds, so your numbers may differ.",
-      de: "Omega ist auf Neuprodukte und komplexe Baugruppen spezialisiert, Ihre Werte können also abweichen."
-    },
-    proves: ["About 20 minutes to cost the parts for a quote, down from several hours", "About 95% of material requirements automated"],
-    limits: ["How long the set-up took", "How many people do the quoting", "Any effect on orders won"],
-    flags: []
-  },
-  {
-    id: "indak", name: "Indak Manufacturing", type: "EMS", region: "US", people: "about 300 people",
-    industries: ["industrial", "automotive"], roles: ["sales", "operations"], tags: ["speed", "risk"],
-    url: "https://luminovo.com/customers/case-studies/indak-manufacturing",
-    call: [
-      "Indak is a US manufacturer with more than 70 years behind it and about 300 people.",
-      "Circuit board quotes that used to take four to six weeks now take days.",
-      "They also see parts that are being discontinued before the price goes out, so when do you find that out today?"
-    ],
-    proof: {
-      en: "Indak, a US manufacturer with about 300 people, now quotes circuit boards in days. It used to take four to six weeks. They also see part lifecycle risks before the price goes out.",
-      de: "Indak, ein US-Fertiger mit rund 300 Mitarbeitenden, erstellt Angebote für Baugruppen jetzt in Tagen. Früher dauerte das vier bis sechs Wochen. Risiken im Lebenszyklus von Bauteilen werden sichtbar, bevor der Preis an den Kunden geht."
-    },
-    limit: {
-      en: "Indak worked with Excel and email before, so the gain may be smaller if you already use a quoting tool.",
-      de: "Indak hat vorher mit Excel und E-Mail gearbeitet. Wenn Sie bereits ein Kalkulationstool nutzen, kann der Effekt kleiner sein."
-    },
-    proves: ["Quotes in days, down from four to six weeks", "Part lifecycle risk visible when the part list is uploaded"],
-    limits: ["How long the set-up took", "How the team learned it", "Any effect on orders won"],
-    flags: []
-  },
-  {
-    id: "leuze", name: "Leuze", type: "OEM", region: "DACH", people: "over 1,500 people",
-    industries: ["sensors", "industrial"], roles: ["purchasing", "engineering"], tags: ["cost", "early"],
-    url: "https://luminovo.com/customers/case-studies/leuze",
-    call: [
-      "Leuze makes industrial sensors in Baden-Württemberg, and exact costs were often not final until the design was finished.",
-      "A cost calculation now takes less than a day, where it used to take several weeks.",
-      "In one check of 44 parts worth €500,000 they found 10% savings potential, so could we run the same check on one of your part lists?"
-    ],
-    proof: {
-      en: "Leuze, a sensor maker in Baden-Württemberg, often had exact costs only once the design was finished. A cost calculation now takes less than a day, down from several weeks. A check of 44 parts worth €500,000 showed 10% savings potential.",
-      de: "Leuze, ein Sensorhersteller aus Baden-Württemberg, kannte die genauen Kosten oft erst, wenn die Entwicklung abgeschlossen war. Eine Kostenkalkulation dauert jetzt weniger als einen Tag statt mehrerer Wochen. Ein Vergleich von 44 Bauteilen mit einem Volumen von 500.000 € zeigte 10 % Einsparpotenzial."
-    },
-    limit: {
-      en: "The 10% is savings potential from one check, not a promise for your parts.",
-      de: "Die 10 % sind das Potenzial aus einem einzelnen Vergleich und keine Zusage für Ihre Bauteile."
-    },
-    proves: ["Cost calculation in less than a day, down from several weeks", "10% savings potential on 44 parts worth €500,000", "17% lower cost on one sensor project moved back from Asia"],
-    limits: ["That the 10% was actually saved", "That 17% is typical: it came from moving one project", "Any payback period"],
-    flags: ["Leuze also makes sensors and may compete with this prospect. Check with the account owner before naming them.", "Do not promise 17%. It came from moving one project back to Germany."]
-  },
-  {
-    id: "alps", name: "Alps Alpine", type: "OEM", region: "Global", people: "over 25,900 people",
-    industries: ["automotive", "industrial"], roles: ["purchasing", "engineering"], tags: ["cost", "early"],
-    url: "https://luminovo.com/customers/case-studies/alps-alpine",
-    call: [
-      "Alps Alpine uses the software to work out what a product should cost before it bids for new business.",
-      "On the projects checked so far, they found up to €1 million in savings on parts over a product's life.",
-      "At what point in your projects do you first see the real part cost?"
-    ],
-    proof: {
-      en: "Alps Alpine checks what a product should cost before it bids for new business. On the projects checked so far, they found up to €1 million in part savings over a product's life.",
-      de: "Alps Alpine prüft vor der Abgabe eines Angebots, was ein Produkt kosten sollte. In den bisher geprüften Projekten fand das Unternehmen bis zu 1 Mio. € Einsparungen bei den Bauteilen über die Produktlebensdauer."
-    },
-    limit: {
-      en: "Alps Alpine is a very large company, so the amounts will look different for you.",
-      de: "Alps Alpine ist ein sehr großes Unternehmen, die Beträge werden bei Ihnen anders aussehen."
-    },
-    proves: ["Up to €1 million in lifetime part savings found on projects checked so far", "The check happens before the bid"],
-    limits: ["That the savings were achieved", "How the lifetime figure was worked out", "Any payback period"],
-    flags: ["Alps Alpine has over 25,900 people. A mid-sized buyer may not see themselves in it."]
-  },
-  {
-    id: "grossenbacher", name: "Grossenbacher Systeme", type: "EMS", region: "DACH", people: "company size not stated in our notes",
-    industries: ["medical"], roles: ["quality", "purchasing"], tags: ["audit", "compliance"],
-    url: "https://luminovo.com/customers/case-studies/grossenbacher-systeme-ag",
-    call: [
-      "I don't have a published story of a medical device maker that passed its audit with our software and got its money back within a year.",
-      "The closest I have is Grossenbacher, a Swiss contract manufacturer certified to ISO 13485, the medical quality standard.",
-      "Their yearly supplier review took about a week and is now available on demand, so would that part of your audit work be worth a look?"
-    ],
-    proof: {
-      en: "The closest story is Grossenbacher, a Swiss contract manufacturer that works for medical customers and is certified to ISO 13485. Their yearly supplier review took about a week and is now available on demand.",
-      de: "Am nächsten kommt Grossenbacher, ein Schweizer Elektronikfertiger, der für Medizintechnik-Kunden arbeitet und nach ISO 13485 zertifiziert ist. Die jährliche Lieferantenbewertung dauerte rund eine Woche und ist jetzt jederzeit abrufbar."
-    },
-    limit: {
-      en: "They build for device makers and are not one themselves. The story names no audit result and no payback.",
-      de: "Grossenbacher fertigt für Gerätehersteller und ist selbst keiner. Ein Auditergebnis oder eine Amortisationszeit nennt der Bericht nicht."
-    },
-    proves: ["Yearly supplier review down from about a week to on demand", "The company is certified to ISO 13485"],
-    limits: ["That any audit was passed because of the software", "Any savings or payback", "Anything about a medical device maker"],
-    flags: ["Ask customer success for a medical device maker who will talk privately before the next call."]
-  }
+{id:"leuze",n:"Leuze",t:"OEM",r:"DACH",c:"Germany",z:1500,i:["sensors","industrial"],p:["oembuy","eng","ceo"],g:["cost","early","risk"],e:"M",checked:1,u:"leuze",
+ who:"Leuze makes industrial sensors in Germany, and exact costs often came only when the design was finished.",
+ en:"At Leuze, a cost calculation now takes less than a day instead of several weeks. One check of 44 parts worth €500,000 showed 10% savings potential.",
+ de:"Bei Leuze dauert eine Kostenkalkulation jetzt weniger als einen Tag statt mehrerer Wochen. Ein Vergleich von 44 Bauteilen mit einem Volumen von 500.000 € zeigte 10 % Einsparpotenzial.",
+ len:"The 10% is potential from one check, not a promise for your parts.",lde:"Die 10 % sind das Potenzial aus einem einzelnen Vergleich und keine Zusage für Ihre Bauteile.",
+ f:["Leuze may compete with a sensor prospect. Check with the account owner before you name them.","Do not promise 17%. It came from moving one project back to Germany."]},
+{id:"alps",n:"Alps Alpine",t:"OEM",r:"Other",c:"Japan",z:25900,i:["automotive","consumer","industrial"],p:["oembuy","eng"],g:["cost","early","haveerp","large"],e:"M",checked:1,u:"alps-alpine",
+ who:"Alps Alpine makes electronics for cars and machines, and it checks what a product should cost before it bids.",
+ en:"On the projects checked so far, Alps Alpine found up to €1 million in possible part savings over a product's life.",
+ de:"In den bisher geprüften Projekten fand Alps Alpine bis zu 1 Mio. € mögliche Einsparungen bei den Bauteilen über die Produktlebensdauer.",
+ len:"These are savings found, not yet savings made, and it is a very large company.",lde:"Das sind gefundene und noch keine erzielten Einsparungen, und das Unternehmen ist sehr groß."},
+{id:"swoboda",n:"Swoboda",t:"OEM",r:"DACH",c:"Germany",z:3000,i:["automotive"],p:["oembuy","qual"],g:["risk","audit","havetool"],e:"M",checked:1,u:"swoboda",
+ who:"Swoboda supplies the car industry, and its customers made risk management part of the contract.",
+ en:"At Swoboda, a complex risk check took up to a full working day. It now takes about half that.",
+ de:"Bei Swoboda dauerte eine komplexe Risikoanalyse bis zu einem ganzen Arbeitstag. Jetzt ist es etwa die Hälfte.",
+ len:"The time saved is the customer's own rough estimate, and the story gives no money figure.",lde:"Die Zeitersparnis ist eine grobe Schätzung des Kunden, und der Bericht nennt keinen Geldbetrag."},
+{id:"ids",n:"IDS Imaging",t:"OEM",r:"DACH",c:"Germany",z:300,i:["industrial","sensors"],p:["oembuy","eng","qual"],g:["havetool","risk","early","haveerp","change"],e:"W",u:"ids-imaging-developments-systems",
+ who:"IDS makes industrial cameras, and it had parts lists in Excel and a separate compliance tool.",
+ en:"At IDS, development, purchasing and compliance now work from the same data. Answers on compliance and price that took days now take minutes or come in the same round.",
+ de:"Bei IDS arbeiten Entwicklung, Einkauf und Compliance jetzt mit denselben Daten. Antworten zu Compliance und Preisen, die früher Tage dauerten, kommen jetzt in Minuten oder in derselben Runde.",
+ len:"The story measures very little, so treat it as an example of how teams work together.",lde:"Der Bericht enthält kaum Messwerte und zeigt vor allem, wie die Teams zusammenarbeiten."},
+{id:"fluidra",n:"Fluidra (Zodiac Pool Care Europe)",t:"OEM",r:"EU",c:"Spain",z:6500,i:["consumer","industrial"],p:["oembuy","qual"],g:["suppliers","large"],e:"S",u:"fluidra",
+ who:"Fluidra makes pool equipment and had no shared view of how its suppliers were performing.",
+ en:"Fluidra cut its distributors from 95 to about 60 and now reviews suppliers against the same monthly figures.",
+ de:"Fluidra hat die Zahl seiner Distributoren von 95 auf rund 60 reduziert und bewertet Lieferanten jetzt anhand derselben monatlichen Kennzahlen.",
+ len:"They built the supplier part with Luminovo over two years, and the story gives no savings figure.",lde:"Das Lieferantenmodul wurde über zwei Jahre gemeinsam mit Luminovo entwickelt, und der Bericht nennt keine Einsparung."},
+{id:"tq",n:"TQ Group",t:"EMS",r:"DACH",c:"Germany",z:2000,i:["aerospace","medical","industrial"],p:["emsbuy","ops","qual"],g:["audit","large","suppliers"],e:"W",checked:1,u:"tq-group",
+ who:"TQ builds electronics for customers in aerospace and medical, and customers audit it almost every week.",
+ en:"TQ has more than 1,000 suppliers and says it is now ready for a customer audit without special preparation.",
+ de:"TQ hat mehr als 1.000 Lieferanten und ist nach eigenen Angaben jetzt ohne besondere Vorbereitung auditbereit.",
+ len:"The roll-out is still at the supplier onboarding stage, and the story gives no hours saved or audit result.",lde:"Die Einführung befindet sich noch in der Phase der Lieferantenaufnahme, und der Bericht nennt weder eingesparte Stunden noch ein Auditergebnis."},
+{id:"grossenbacher",n:"Grossenbacher Systeme",t:"EMS",r:"DACH",c:"Switzerland",z:55,i:["medical","industrial"],p:["emsbuy","qual","ops"],g:["audit","small","suppliers"],e:"W",checked:1,u:"grossenbacher-systeme-ag",
+ who:"Grossenbacher is a Swiss contract manufacturer that works for medical customers and is certified to ISO 13485, the medical quality standard.",
+ en:"At Grossenbacher, the yearly supplier review took about a week. The figures are now available on demand.",
+ de:"Bei Grossenbacher dauerte die jährliche Lieferantenbewertung rund eine Woche. Jetzt sind die Werte jederzeit abrufbar.",
+ len:"They build for device makers and are not one themselves. The story names no audit result and no payback.",lde:"Grossenbacher fertigt für Gerätehersteller und ist selbst keiner. Ein Auditergebnis oder eine Amortisationszeit nennt der Bericht nicht."},
+{id:"zollner",n:"Zollner",t:"EMS",r:"DACH",c:"Germany",z:13000,i:["industrial","medical","automotive"],p:["ops","sales","ceo"],g:["speed","large","portal"],e:"S",u:"zollner-elektronik",
+ who:"Zollner is a contract manufacturer with more than 13,000 people that wanted to offer fast prototypes.",
+ en:"In Zollner's prototype service, a quote now takes less than 24 hours. Through the normal process it took two to three weeks.",
+ de:"Im Prototypenservice von Zollner dauert ein Angebot jetzt weniger als 24 Stunden. Im normalen Prozess waren es zwei bis drei Wochen.",
+ len:"This is one business unit, and it is compared with the process for large series.",lde:"Das betrifft einen Geschäftsbereich, verglichen wird mit dem Prozess für Serienprodukte."},
+{id:"bmk",n:"HANZA BMK",t:"EMS",r:"DACH",c:"Germany",z:1500,i:["industrial","medical","automotive"],p:["sales","ops"],g:["portal","speed"],e:"M",u:"bmk",
+ who:"HANZA BMK started a fast prototype service and needed customers to send clean parts lists.",
+ en:"At HANZA BMK, prototype quotes now take one to two days at most, and customers use an online portal to send their requests.",
+ de:"Bei HANZA BMK dauern Prototypenangebote jetzt höchstens ein bis zwei Tage, und Kunden senden ihre Anfragen über ein Online-Portal.",
+ len:"The story does not say clearly how long quotes took before.",lde:"Der Bericht sagt nicht klar, wie lange Angebote vorher gedauert haben."},
+{id:"hekatron",n:"Hekatron",t:"EMS",r:"DACH",c:"Germany",z:1000,i:["industrial"],p:["ops","eng"],g:["capacity","speed","setup"],e:"M",u:"hekatron",
+ who:"Hekatron makes fire safety systems, and its developers needed prototypes faster.",
+ en:"Hekatron set up a fast-track unit without a separate IT project. Quoting is about 70% faster and prototypes take 15 days.",
+ de:"Hekatron hat ohne separates IT-Projekt eine Speed-Factory aufgebaut. Die Angebotserstellung ist rund 70 % schneller, und Prototypen sind in 15 Tagen fertig.",
+ len:"They changed their process at the same time, so not all of the gain comes from software.",lde:"Gleichzeitig wurde der Prozess geändert, der Gewinn kommt also nicht nur von der Software."},
+{id:"kesslermcp",n:"kessler Systems (own apps)",t:"EMS",r:"DACH",c:"Germany",z:65,i:["industrial"],p:["ceo","ops"],g:["ai","haveerp","small"],e:"M",u:"kessler-systems-mcp",
+ who:"kessler Systems wanted to use its quoting data in its own software.",
+ en:"kessler Systems connected Luminovo data to its own application. It estimates that AI handles 80 to 90% of the data tasks this covers.",
+ de:"kessler Systems hat Luminovo-Daten mit der eigenen Anwendung verbunden. Nach eigener Schätzung übernimmt KI 80 bis 90 % der damit abgedeckten Datenaufgaben.",
+ len:"It was still being tested with selected customers when the story was written.",lde:"Beim Erscheinen des Berichts lief noch der Test mit ausgewählten Kunden."},
+{id:"cms",n:"pcbwhiz (CMS Electronics)",t:"EMS",r:"DACH",c:"Austria",z:125,i:["industrial"],p:["sales"],g:["portal","speed"],e:"W",u:"cms-electronics",
+ who:"pcbwhiz sells circuit board prototypes and wanted ordering to be simpler.",
+ en:"With pcbwhiz, customers get a circuit board price online in seconds. It used to take days.",
+ de:"Bei pcbwhiz erhalten Kunden einen Leiterplattenpreis online in Sekunden. Früher dauerte das Tage.",
+ f:["Luminovo wrote this story without quoting the customer. Ask for confirmation first."],
+ len:"No one from the company is quoted in the story.",lde:"Im Bericht wird niemand aus dem Unternehmen zitiert."},
+{id:"digiproces",n:"DigiProces",t:"EMS",r:"EU",c:"Spain",z:900,i:["industrial","medical","aerospace","automotive"],p:["ceo","ops"],g:["ai","haveerp"],e:"W",u:"digiproces",
+ who:"DigiProces wanted its AI assistants to work with current quoting data.",
+ en:"DigiProces can now update the cost of its products with one click and use current figures in its budgets.",
+ de:"DigiProces kann die Kosten seiner Produkte jetzt mit einem Klick aktualisieren und nutzt aktuelle Zahlen in der Budgetplanung.",
+ len:"The story has no before and after figures.",lde:"Der Bericht enthält keine Vorher-Nachher-Zahlen."},
+{id:"hemargroup",n:"Hemargroup",t:"EMS",r:"DACH",c:"Switzerland",z:0,i:["industrial"],p:["sales","ceo","ops"],g:["speed","setup","win","judgement"],e:"S",checked:1,u:"hemargroup",
+ who:"Hemargroup is a family-owned Swiss manufacturer, and a final offer took three weeks at best.",
+ en:"Hemargroup now sends a final offer in two to three days. There was nothing to install, and its people keep the decisions that need judgement.",
+ de:"Hemargroup verschickt ein finales Angebot jetzt in zwei bis drei Tagen. Es musste nichts installiert werden, und die Entscheidungen, die Erfahrung brauchen, treffen weiterhin die Mitarbeitenden.",
+ len:"The story does not say how many more orders they won.",lde:"Der Bericht sagt nicht, wie viele Aufträge zusätzlich gewonnen wurden."},
+{id:"indak",n:"Indak Manufacturing",t:"EMS",r:"NA",c:"US",z:300,i:["industrial","automotive"],p:["sales","est"],g:["emailprice","speed","risk","win","haveerp"],e:"M",checked:1,u:"indak-manufacturing",
+ who:"Indak used to email more than ten suppliers for each quote and wait for the replies.",
+ en:"At Indak, quotes for circuit boards used to take four to six weeks. They now take days.",
+ de:"Bei Indak dauerten Angebote für Baugruppen früher vier bis sechs Wochen. Jetzt sind es Tage.",
+ len:"They started from Excel, so the gain may be smaller if you already use a quoting tool.",lde:"Indak hat vorher mit Excel gearbeitet. Wenn Sie bereits ein Kalkulationstool nutzen, kann der Effekt kleiner sein."},
+{id:"datalink",n:"Datalink Electronics (three years)",t:"EMS",r:"UK",c:"UK",z:50,i:["aerospace","medical","automotive","energy"],p:["sales","ceo","est"],g:["win","payback","change","capacity","speed"],e:"S",checked:1,u:"datalink-revenue-growth",
+ who:"Datalink is a UK contract manufacturer with about 50 people, some of them there for many years.",
+ en:"Over three years, Datalink went from winning 40% of its quotes to 63% and added £3 million in turnover.",
+ de:"Datalink hat seine Auftragsquote in drei Jahren von 40 % auf 63 % gesteigert und 3 Mio. £ zusätzlichen Umsatz erzielt.",
+ len:"This is one customer, and it is their own view that the software helped them get there.",lde:"Das ist ein einzelner Kunde, und der Beitrag der Software ist seine eigene Einschätzung."},
+{id:"jopp",n:"Jopp Electronics",t:"EMS",r:"DACH",c:"Germany",z:65,i:["industrial","medical","automotive"],p:["emsbuy","sales","ops"],g:["fine","capacity","small"],e:"M",u:"jopp-electronics",
+ who:"Nothing was broken at Jopp. The team had simply reached its limit.",
+ en:"Jopp now prices four to five projects at the same time. Before, it managed about one a month.",
+ de:"Jopp kalkuliert jetzt vier bis fünf Projekte parallel. Vorher war es etwa eines im Monat.",
+ len:"The page gives two different figures for how much faster it got, so I would not quote a percentage.",lde:"Der Bericht nennt zwei verschiedene Werte für den Zeitgewinn, deshalb nenne ich keinen Prozentsatz."},
+{id:"sigmatron",n:"Sigmatron International",t:"EMS",r:"NA",c:"US",z:2700,i:["industrial","medical","aerospace","consumer"],p:["ops","emsbuy","ceo"],g:["large","cost","change","haveerp"],e:"M",u:"sigmatron-international",
+ who:"Sigmatron runs five plants, and each one had its own spreadsheets.",
+ en:"Sigmatron now prepares a parts list in under an hour instead of several, and its plants share one labour cost model.",
+ de:"Sigmatron bereitet eine Stückliste jetzt in weniger als einer Stunde statt in mehreren Stunden auf, und die Werke nutzen ein gemeinsames Modell für Arbeitskosten.",
+ len:"The roll-out was at an early stage, and there is no figure yet for the full quote.",lde:"Die Einführung stand noch am Anfang, und für das gesamte Angebot gibt es noch keine Zahl."},
+{id:"omega",n:"Omega EMS",t:"EMS",r:"NA",c:"US",z:185,i:["aerospace","medical","industrial"],p:["sales","est","ops"],g:["fine","speed","capacity","judgement"],e:"S",checked:1,u:"omega-ems",
+ who:"Omega EMS promises its customers a quote the same day, and that used to mean late nights.",
+ en:"Omega now costs the parts for a quote in about 20 minutes instead of several hours. The exceptions still go to a person.",
+ de:"Omega kalkuliert das Material für ein Angebot jetzt in rund 20 Minuten statt in mehreren Stunden. Ausnahmen prüft weiterhin ein Mensch.",
+ len:"Omega focuses on new products, so your numbers may differ.",lde:"Omega ist auf neue Produkte spezialisiert, Ihre Werte können also abweichen."},
+{id:"price",n:"Price Electronics",t:"EMS",r:"NA",c:"Canada",z:150,i:["industrial"],p:["est","ops","emsbuy"],g:["havequote","speed","capacity"],e:"S",checked:1,u:"price-electronics",
+ who:"Price Electronics already had a quoting tool. It was good for parts, but labour and circuit boards were still done by hand.",
+ en:"At Price Electronics, a standard quote package took up to half a day. It now takes five to ten minutes.",
+ de:"Bei Price Electronics dauerte ein Standardangebot bis zu einem halben Tag. Jetzt sind es fünf bis zehn Minuten.",
+ len:"That is for standard packages. Complex jobs will take longer.",lde:"Das gilt für Standardangebote. Komplexe Projekte dauern länger."},
+{id:"kessler",n:"kessler Systems (quoting)",t:"EMS",r:"DACH",c:"Germany",z:15,i:["industrial"],p:["emsbuy","ceo"],g:["small","cost","speed"],e:"M",u:"kessler-systems",
+ who:"kessler Systems is a small manufacturer that was paying catalogue prices because nobody had time to compare.",
+ en:"kessler Systems now quotes prototypes the same day, often within a few hours. It used to take four to five days.",
+ de:"kessler Systems erstellt Prototypenangebote jetzt am selben Tag, oft in wenigen Stunden. Früher waren es vier bis fünf Tage.",
+ len:"They say material got cheaper, but give no figure.",lde:"Das Material wurde nach eigenen Angaben günstiger, eine Zahl gibt es nicht."},
+{id:"nordes",n:"Nordes EMS",t:"EMS",r:"EU",c:"Poland",z:125,i:["industrial"],p:["est","emsbuy","ops"],g:["capacity","speed"],e:"M",checked:1,u:"nordes-ems",
+ who:"Nordes in Poland was getting about 30% more quote requests every year.",
+ en:"Nordes now spends about 30% less active time on quoting, and many standard projects take half a day instead of a full one.",
+ de:"Nordes wendet jetzt rund 30 % weniger aktive Zeit für Angebote auf, und viele Standardprojekte dauern einen halben statt einen ganzen Tag.",
+ len:"The story does not count how many more orders they won.",lde:"Der Bericht beziffert nicht, wie viele Aufträge zusätzlich gewonnen wurden."},
+{id:"intus",n:"INTUS Elektronik",t:"EMS",r:"DACH",c:"Germany",z:20,i:["industrial"],p:["ceo","emsbuy"],g:["small","judgement","speed","win"],e:"M",u:"intus-elektronik",
+ who:"INTUS has about 20 people, and preparing one parts list took eight hours.",
+ en:"INTUS now prepares a parts list in two to four hours, and about 80% of parts are sorted automatically.",
+ de:"INTUS bereitet eine Stückliste jetzt in zwei bis vier Stunden auf, und rund 80 % der Bauteile werden automatisch zugeordnet.",
+ len:"The page gives two different figures for how long a full quote took before.",lde:"Der Bericht nennt zwei verschiedene Werte dafür, wie lange ein Angebot vorher gedauert hat."},
+{id:"ihlemann",n:"Ihlemann",t:"EMS",r:"DACH",c:"Germany",z:230,i:["industrial","medical","automotive"],p:["emsbuy","ops","sales"],g:["speed","judgement","haveerp","win"],e:"S",checked:1,u:"ihlemann",
+ who:"Ihlemann is a German manufacturer whose new customers wanted a price quickly.",
+ en:"Ihlemann now gives a first price in two to three days instead of several weeks. Work on the parts list fell from a day to an hour and a half.",
+ de:"Ihlemann nennt einen ersten Preis jetzt in zwei bis drei Tagen statt in mehreren Wochen. Die Arbeit an der Stückliste sank von einem Tag auf anderthalb Stunden.",
+ len:"They use it mainly for quick first prices for new customers.",lde:"Genutzt wird es vor allem für schnelle erste Preise für neue Kunden."},
+{id:"tstronic",n:"TSTRONIC",t:"EMS",r:"EU",c:"Poland",z:30,i:["industrial"],p:["est","ceo"],g:["haveerp","small","capacity"],e:"W",u:"tstronic",
+ who:"TSTRONIC had built its own tools and kept them.",
+ en:"TSTRONIC added Luminovo's supplier connections beside its own systems and handles more requests with the same team.",
+ de:"TSTRONIC hat die Lieferantenanbindungen von Luminovo neben den eigenen Systemen ergänzt und bearbeitet mit demselben Team mehr Anfragen.",
+ len:"The story has no figures.",lde:"Der Bericht enthält keine Zahlen."},
+{id:"nova",n:"Nova Engineering",t:"EMS",r:"NA",c:"US",z:600,i:["industrial"],p:["sales","est"],g:["havequote","change","speed"],e:"M",checked:1,u:"nova-engineering",
+ who:"Nova Engineering already used quoting software and was not keen to learn another tool.",
+ en:"Within three months of switching, Nova's average reply to a quote request was down to two working days.",
+ de:"Innerhalb von drei Monaten nach dem Wechsel lag Novas durchschnittliche Antwortzeit auf Anfragen bei zwei Arbeitstagen.",
+ len:"The story does not say how long a reply took before.",lde:"Der Bericht sagt nicht, wie lange eine Antwort vorher gedauert hat."},
+{id:"esw",n:"esw",t:"EMS",r:"DACH",c:"Germany",z:85,i:["industrial","medical","automotive"],p:["est","ops","emsbuy"],g:["havequote","speed"],e:"M",checked:1,u:"efficiency-boost-with-luminovo-50-faster-processes-and-improved-workflow",
+ who:"esw was unhappy with its quoting software and the support that came with it.",
+ en:"After switching, esw cut its quoting effort by half. Quotes went from 25 working days to under 15.",
+ de:"Nach dem Wechsel hat esw den Aufwand für Angebote halbiert. Die Dauer sank von 25 auf unter 15 Arbeitstage.",
+ len:"Under 15 working days is still slow for some customers, so ask what speed yours expect.",lde:"Unter 15 Arbeitstage ist für manche Kunden immer noch lang. Entscheidend ist, was Ihre Kunden erwarten."},
+{id:"datalink1",n:"Datalink (first year)",t:"EMS",r:"UK",c:"UK",z:50,i:["industrial","consumer","aerospace"],p:["est","sales"],g:["change","speed"],e:"S",checked:1,u:"datalink",
+ who:"At Datalink the team was hesitant at first, and little training was needed.",
+ en:"In its first year, Datalink went from 30 to 40 minutes a quote to 10 to 15, and handled 14% more requests.",
+ de:"Im ersten Jahr sank die Zeit pro Angebot bei Datalink von 30 bis 40 auf 10 bis 15 Minuten, und das Team bearbeitete 14 % mehr Anfragen.",
+ len:"Their quotes were already fairly quick, so your starting point may be different.",lde:"Die Angebote waren schon vorher recht schnell, Ihr Ausgangspunkt kann also anders sein."},
+{id:"visatronic",n:"VISATRONIC",t:"EMS",r:"DACH",c:"Germany",z:75,i:["industrial"],p:["ops","ceo"],g:["setup","haveerp","capacity"],e:"M",u:"visatronic",
+ who:"VISATRONIC used its ERP, a parts search and Excel side by side.",
+ en:"VISATRONIC was live in under four weeks, with its ERP connected, and halved the work for each quote request.",
+ de:"VISATRONIC war in weniger als vier Wochen live, inklusive ERP-Anbindung, und hat den Aufwand pro Anfrage halbiert.",
+ len:"The story does not explain how the halving was measured.",lde:"Der Bericht erklärt nicht, wie die Halbierung gemessen wurde."},
+{id:"tef",n:"TEF Montajes",t:"EMS",r:"EU",c:"Spain",z:35,i:["industrial"],p:["ceo","sales"],g:["capacity","speed","small","change"],e:"M",u:"tef-montajes",
+ who:"TEF in Spain had doubts at first that the software would fit the way it works.",
+ en:"TEF now handles about 40% more quote requests. A standard quote takes one day instead of three.",
+ de:"TEF bearbeitet jetzt rund 40 % mehr Anfragen. Ein Standardangebot dauert einen Tag statt drei.",
+ len:"Complex quotes still take about three days.",lde:"Komplexe Angebote dauern weiterhin rund drei Tage.",
+ f:["Do not use the 2.5 times figure in the headline. The text does not support it."]},
+{id:"trilogy",n:"Trilogy-Net",t:"EMS",r:"NA",c:"North America",z:300,i:["industrial"],p:["ops","est","ceo"],g:["setup","judgement","change","speed"],e:"M",checked:1,u:"trilogy-net",
+ who:"Trilogy-Net relied on a few people who could price a job quickly.",
+ en:"At Trilogy-Net, set-up and getting people started took ten days once they had decided. Complex quotes went from ten days to one.",
+ de:"Bei Trilogy-Net dauerten Einrichtung und Einarbeitung nach der Entscheidung zehn Tage. Komplexe Angebote brauchen statt zehn Tagen nur noch einen.",
+ len:"From the first meeting to full use it was four weeks, and the story is from 2023.",lde:"Vom ersten Gespräch bis zur vollen Nutzung waren es vier Wochen, und der Bericht stammt aus dem Jahr 2023."},
+{id:"lacon",n:"Lacon",t:"EMS",r:"DACH",c:"Germany",z:700,i:["industrial","medical","automotive"],p:["ceo","ops"],g:["security","capacity","speed"],e:"W",checked:1,u:"lacon",
+ who:"Lacon wanted to grow, and it also had to be comfortable with cloud software.",
+ en:"Lacon chose the cloud version, which runs on ISO 27001 certified servers in Germany, and reports quotes five times faster.",
+ de:"Lacon hat sich für die Cloud-Lösung entschieden, die auf ISO-27001-zertifizierten Servern in Deutschland läuft, und berichtet von fünfmal schnelleren Angeboten.",
+ len:"The story does not give the starting point behind the five times.",lde:"Der Bericht nennt den Ausgangswert hinter dem Faktor fünf nicht."}
 ];
