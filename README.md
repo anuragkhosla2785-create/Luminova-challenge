@@ -7,12 +7,13 @@ Work by Anurag Khosla. This is a candidate project, not an official Luminovo pro
 |---|---|---|
 | `radar/` | Rules and original logs of the daily market radar | Runs 1, 2 and 3 of 5 |
 | `sales-tool/` | Finds the right customer story and writes the call notes and emails | Version 2, all 32 public case study pages |
-| `bold-move/` | "Safe to send?", a one-minute game for people who price electronics jobs | Version 1, being reworked |
+| `bold-move/one-last-quote/` | The bold move: a game, a film and a launch plan. The old quoting spreadsheet is a cake that will not retire | Version 1, going to two testers |
+| `bold-move/version-1.html` | "Safe to send?", the first idea, now part of One Last Quote | Kept as history |
 
-Still to come: Anurag's overrules of the radar, messaging check, battlecard, new version of the bold move, launch plan, impact model, DECISIONS.md.
+Still to come: Anurag's overrules of the radar, messaging check, battlecard, version 2 of the bold move with both testers' reactions, impact model, DECISIONS.md.
 
 ## Run it
-**Sales tool and game:** download this folder and open `sales-tool/index.html` or `bold-move/version-1.html` in a browser. Nothing to install and no keys needed.
+**Sales tool and game:** download this folder and open `sales-tool/index.html` or `bold-move/one-last-quote/index.html` in a browser. Nothing to install and no keys needed.
 
 **Try the sales tool with new input:** change the industry and the contact, and type any objection. If the tool does not recognise it, it says so.
 

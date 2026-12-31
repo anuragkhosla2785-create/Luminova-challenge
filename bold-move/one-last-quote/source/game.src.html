@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>One Last Quote</title>
+<meta name="claude:search" content="A one-minute game and a 44-second cartoon film. A quoting spreadsheet, drawn as a retirement cake with a worried face, will not leave the office. The player decides whether to trust or check seven part prices and pushes it out of the door. Ends with money kept, sources and what a sales rep would see. Also known as a quote quiz or price check game.">
+<meta name="description" content="A one-minute game for people who price electronics jobs. The old quoting spreadsheet is a cake, it is retiring, and it will not leave.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#210400;--stone:#ece4e1;--card:#faf9f7;--purple:#ad83fe;--deep:#5a2bd0;--risk:#a8440f;--yellow:#f1ff68;--soft:#6b5048}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:auto;padding:22px 16px 56px}
+h1,h2,h3,p,dl,dd,ul{margin:0}h1{font-size:clamp(42px,11vw,72px);line-height:1;font-weight:500;letter-spacing:-.02em}h2{font-size:25px;line-height:1.2;font-weight:500;margin:38px 0 10px}
+a{color:var(--deep)}button,input{font:inherit;border-radius:12px}
+button{min-height:58px;padding:12px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+button.go{background:var(--ink);color:var(--stone)}button.play{background:var(--yellow)}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.small{font-size:14px;color:var(--soft)}.lead{font-size:19px;margin-top:14px}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.row button{flex:1 1 210px}
+.stage{display:block;width:100%;height:auto;border-radius:18px;margin-top:16px;background:#dfd3cd}
+.hud{display:flex;justify-content:space-between;font-weight:700}.time{height:8px;border-radius:4px;background:#d3c4bc;overflow:hidden;margin-top:6px}.time i{display:block;height:100%;background:var(--purple)}
+.say{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:12px;font-weight:500}.say b{color:var(--deep)}
+.part{background:var(--card);border-radius:18px;padding:18px 20px;margin-top:12px}.part h2{margin:0;font-size:26px}.part p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;margin-top:12px;border-top:1px solid #d8cbc5;padding-top:12px}.facts dt{color:var(--soft)}.facts dd{font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.pick button{min-height:66px;font-size:18px}
+.big{font-size:clamp(38px,9vw,58px);line-height:1.04;font-weight:500;letter-spacing:-.02em;margin-top:18px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-top:1px solid #cdbcb4}.line span{font-weight:700}.line p{grid-column:1/-1;font-size:16px;color:var(--soft)}
+.bad{color:var(--risk)}.good{color:var(--deep)}
+.box{background:var(--ink);color:var(--stone);border-radius:18px;padding:24px;margin-top:34px}.box h2{margin:0 0 8px;font-size:29px}.box .small{color:#cdb9b0}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.f label{font-size:15px;color:#d8c6be}.f input{width:100%;margin-top:5px;min-height:50px;padding:10px 12px;border:1px solid #8a6c60;background:#33130a;color:#fff;font-size:16px}
+.crm{background:var(--card);color:var(--ink);border-radius:14px;padding:18px;margin-top:18px}.crm h3{font-size:17px}.crm p{margin-top:6px;font-size:16px}
+@media(max-width:480px){.f{grid-template-columns:minmax(0,1fr)}.pick button{font-size:17px;padding:10px}}
+</style>
+</head>
+<body><main>
+<section id="intro">
+<h1>One Last Quote</h1>
+<svg class="stage" id="s0" viewBox="0 0 720 330" role="img" aria-label="A cake iced to look like a spreadsheet, with a worried face, standing beside an open door"></svg>
+<p class="lead">After 19 years, the quoting spreadsheet is retiring. There was cake. The spreadsheet <b>is</b> the cake. And it won't leave.</p>
+<p style="margin-top:10px">It has talked you into one last quote: 1,000 circuit boards, and you plan to make <b>€5,000</b>. It says every price is fine. Some are out of date, and you pay the difference.</p>
+<div class="row"><button class="play" id="play">Play: 7 parts, 60 seconds</button><button id="calm">Play without the clock</button></div>
+<h2>Watch the film</h2>
+<video id="film" controls playsinline preload="none" poster="film-poster.jpg" style="display:block;width:100%;border-radius:18px;aspect-ratio:16/9;background:#210400"><source src="film.mp4" type="video/mp4"></video>
+<p class="small" style="margin-top:8px">44 seconds. It works with the sound off.</p>
+</section>
+<section id="game" hidden>
+<div class="hud"><span id="count"></span><span id="clock"></span></div><div class="time" id="bar"><i id="fill"></i></div>
+<svg class="stage" id="s1" viewBox="0 0 720 250" role="img" aria-label="The spreadsheet between its desk and the door"></svg>
+<p class="say"><b>Spreadsheet:</b> <span id="say"></span></p>
+<div class="part"><h2 id="pname" tabindex="-1"></h2><p id="pwhat"></p>
+<dl class="facts"><dt>Your price</dt><dd id="pprice"></dd><dt>Price from</dt><dd id="pdate"></dd><dt>Note</dt><dd id="pnote"></dd></dl></div>
+<div class="pick"><button id="send">Trust it</button><button class="go" id="stop">Stop and check</button></div>
+<p class="small" id="live" aria-live="polite" style="margin-top:10px;min-height:22px"></p>
+</section>
+<section id="end" hidden>
+<svg class="stage" id="s2" viewBox="0 0 720 300" role="img" aria-label="Where the spreadsheet ended up"></svg>
+<div class="big" id="verdict" tabindex="-1"></div><p class="lead" id="sub"></p>
+<div class="row"><button class="play" id="again">Try to get rid of it again</button><button id="share">Copy a dare for a colleague</button></div>
+<div class="box"><h2>Do the handover for real</h2>
+<p>Send one old quote. Luminovo prices it again, and <b>your estimator judges the answer</b>. If your estimator wins, the spreadsheet keeps its job. Either way, we bring the cake.</p>
+<div class="f"><label for="firm">Your company<input id="firm" autocomplete="organization" maxlength="60" value="Example Electronics (invented)"></label><label for="quotes">Quotes you send each month<input id="quotes" type="number" min="0" max="5000" inputmode="numeric" value="40"></label></div>
+<p class="small" style="margin-top:10px">Test version. Nothing you type is saved or sent.</p>
+<div class="crm" aria-live="polite"><h3>What the sales rep would see</h3><p id="l1"></p><p id="l2"></p><p id="l3"></p></div></div>
+<h2>What happened to each part</h2><div id="lines"></div>
+<h2>What is real here</h2>
+<p class="small">The job, the prices, the €5,000 and the companies are invented. The price changes are forecasts or reports from the sources linked above, and a forecast is not a guarantee. Nobody has published the size of the Renesas rise, so the 10% is only an example. The rule for "call this week" is our own assumption.</p>
+</section>
+<p class="small" style="margin-top:32px">Version 1, 31 December 2026. A concept by Anurag Khosla for a job challenge. Not an official Luminovo page.</p>
+</main>
+<script>
+/*CAKE*/
+{
+const $=i=>document.getElementById(i),eur=n=>"€"+n.toLocaleString("en-GB");
+// loss = what it costs on 1,000 boards if you trust it. 0 = the price was safe.
+const PARTS=[
+{n:"Resistor",w:"A tiny, very common part",p:"€0.01 each",d:"Last week",k:"Supplier has enough in stock",say:"I've done this one a thousand times.",loss:0,why:"Recent price, stock in hand. For once, it was right."},
+{n:"Memory chip",w:"Holds data while the product is on (DRAM)",p:"€6.00 each",d:"Early December",k:"No price hold",say:"Same as last time. I copied it down myself.",loss:480,why:"Contract prices are forecast to rise 3 to 8% from January to March. At 8%, that is €0.48 on every board.",s:"https://www.trendforce.com/presscenter/news/20261229-13376.html",st:"TrendForce, 29 December 2026",ask:"Which of your open quotes were priced before Christmas, and have you rechecked the memory?"},
+{n:"Metal housing",w:"The case around the board",p:"€3.20 each",d:"July",k:"Your contract fixes this price until June",say:"July was a good month for me.",loss:0,why:"The price is old, but your contract protects it."},
+{n:"Samsung capacitor",w:"Keeps the power steady in a small space",p:"€1.50 each",d:"July",k:"No price hold",say:"Capacitors never change. Trust me.",loss:450,why:"Samsung Electro-Mechanics raised these prices by 30% from 1 August. That is €0.45 on every board.",s:"https://www.trendforce.com/news/2026/07/29/news-samsung-electro-mechanics-lifts-mlcc-prices-30-starting-aug-1-taiyo-yuden-reportedly-eyes-sept-1-hike/",st:"TrendForce News, 29 July 2026",ask:"How do you find out when a supplier raises prices after you have quoted?"},
+{n:"Second memory chip",w:"Another DRAM chip",p:"€5.50 each",d:"Yesterday",k:"Supplier holds this price in writing until you order",say:"Memory? I have an excellent memory.",loss:0,why:"Memory is risky, but this price is held in writing."},
+{n:"Renesas control chip",w:"The small brain in the product (microcontroller)",p:"€3.00 each",d:"Mid December",k:"No price hold. Customer decides in January",say:"New year, same price. I promise.",loss:300,why:"Renesas is reported to raise prices from 1 January. The size isn't public. At 10%, our example, that is €0.30 on every board.",s:"https://www.semimedia.cc/renesas-announces-second-2026-price-adjustment-new-pricing-takes-effect-january-1-2027/",st:"SemiMedia, 11 September 2026",ask:"Which of your open quotes contain Renesas parts, and were they priced before 1 January?"},
+{n:"Start-up memory",w:"Tells the product how to switch on (NOR Flash, 256Mb)",p:"€2.00 each",d:"June",k:"No price hold",say:"June is basically now.",loss:2000,why:"Large versions of this chip were forecast to rise another 90 to 110% in the second half of 2026. At 100%, your €2 part costs €4.",s:"https://www.trendforce.com/presscenter/news/20260914-13235.html",st:"TrendForce, 14 September 2026",ask:"How many of your open quotes still carry a June price for start-up memory?"}];
+const PROFIT=5000,TIME=60,N=PARTS.length,TRAPS=PARTS.filter(p=>p.loss).length,quiet=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Each card or video link can carry a code, so sales knows which factory or channel it came from. Letters, digits and dashes only.
+const code=(new URLSearchParams(location.search).get("code")||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,24);
+let i=0,picks=[],left=TIME,clock=true,timer=null,view="intro",pos=0,from=0,t0=0,mood="smug";
+const right=(p,x)=>p.loss?x==="stop":x==="send";
+const room=(h,o=1)=>`<rect width="720" height="${h}" fill="#ece4e1"/><rect y="${h-62}" width="720" height="62" fill="#cfbab0"/><g transform="translate(600 ${h-62})"><rect x="-6" y="-190" width="104" height="190" fill="#8a6c60"/><rect x="4" y="-180" width="84" height="180" fill="${o?"#fff3d6":"#6b3f31"}"/>${o?`<path d="M4 -180h18v180h-18z" fill="#6b3f31"/><path d="M4 0h84l22 62h-150z" fill="#fff3d6" opacity=".7"/>`:`<circle cx="74" cy="-86" r="5" fill="#f1ff68"/>`}</g>`;
+const desk=h=>`<g transform="translate(20 ${h-40})"><rect y="-78" width="128" height="12" rx="4" fill="#6b3f31"/><path d="M14 -66V6M114 -66V6" stroke="#6b3f31" stroke-width="9"/><rect x="24" y="-142" width="80" height="54" rx="5" fill="#210400"/><rect x="30" y="-136" width="68" height="42" fill="#faf9f7"/><rect x="58" y="-90" width="12" height="14" fill="#210400"/></g>`;
+const put=(x,y,s,g)=>`<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+function stage(now){if(view!=="game")return;const q=quiet?1:Math.min(1,(now-t0)/450),e=1-Math.pow(1-q,3),x=230+(from+(pos-from)*e)*44,w=Math.sin(now/160);
+ $("s1").innerHTML=room(250)+desk(250)+put(x,226-(q<1?Math.abs(Math.sin(q*9))*10:0),.5,CAKE({mood,look:[mood==="smug"?-.6:1,.2],flame:quiet?0:w,step:q<1?Math.sin(q*18)*18:0}));if(!quiet)requestAnimationFrame(stage)}
+const show=v=>{view=v;["intro","game","end"].forEach(x=>$(x).hidden=x!==v)};
+function part(){const p=PARTS[i];$("count").textContent=`Part ${i+1} of ${N}`;$("say").textContent=`"${p.say}"`;$("pname").textContent=p.n;$("pwhat").textContent=p.w;$("pprice").textContent=p.p;$("pdate").textContent=p.d;$("pnote").textContent=p.k}
+function tick(){$("clock").textContent=clock?left+" s":"No clock";$("bar").hidden=!clock;$("fill").style.width=left/TIME*100+"%"}
+function begin(c){$("film").pause();clock=c;i=0;picks=[];left=TIME;pos=from=0;mood="smug";$("live").textContent="Every good decision moves it towards the door.";show("game");part();tick();t0=performance.now();stage(t0);clearInterval(timer);
+ run();scrollTo(0,0);$("pname").focus({preventScroll:true})}
+function run(){clearInterval(timer);if(clock)timer=setInterval(()=>{left--;tick();if(left<=0){while(picks.length<N)picks.push("late");finish()}},1000)}
+function choose(x){if(view!=="game")return;const ok=right(PARTS[i],x);picks.push(x);from=pos;pos=Math.max(0,Math.min(N,pos+(ok?1:-1)));mood=ok?"worried":"smug";t0=performance.now();$("live").textContent=ok?"Good call. It shuffles towards the door.":"It looks pleased and shuffles back to its desk.";i++;
+ if(i>=N)finish();else{part();if(quiet)stage(t0);$("pname").focus({preventScroll:true})}}
+const result=()=>{const missed=PARTS.filter((p,k)=>p.loss&&picks[k]!=="stop"),waste=PARTS.filter((p,k)=>!p.loss&&picks[k]==="stop").length,lost=missed.reduce((a,p)=>a+p.loss,0);return{missed,waste,lost,keep:PROFIT-lost,late:picks.includes("late")}};
+function finish(){clearInterval(timer);show("end");draw();scrollTo(0,0);$("verdict").focus({preventScroll:true})}
+function draw(){const r=result(),m=r.missed.length,H=300;
+ const v=m===0?(r.waste?"It left. Slowly.":"It's gone. It's really gone."):m<=2?"It's hiding behind the plant.":"It's back at its desk.";
+ $("verdict").textContent=v;
+ $("sub").textContent=(m===0?`You kept all ${eur(PROFIT)}.`:`You kept ${eur(r.keep)} of ${eur(PROFIT)}. It got ${m} of ${TRAPS} old prices past you.`)+(r.waste?` You also spent ${r.waste*20} minutes checking good prices.`:"")+(r.late?" Time ran out, so the rest went out unchecked.":"");
+ const leaf=[-60,-32,-8,18,42,64].map(a=>`<path transform="rotate(${a})" d="M0 0q-20 -56 0 -112q20 56 0 112" fill="#5f7f5a"/>`).join("");
+ $("s2").innerHTML=m===0?room(H,0)+desk(H)+`<g transform="translate(360 120)"><rect x="-150" y="-44" width="300" height="70" rx="14" fill="#faf9f7"/><text y="2" text-anchor="middle" font-size="25" font-weight="700" fill="#210400" font-family="Schibsted Grotesk,system-ui,sans-serif">...one last quote?</text><path d="M120 22l60 40l-30 -48z" fill="#faf9f7"/></g>`
+  :m<=2?room(H)+desk(H)+put(400,250,.62,CAKE({mood:"shock",look:[-1,0]}))+`<g transform="translate(352 246)">${leaf}<path d="M-34 -6h68l-9 50h-50z" fill="#e57c41"/></g><g transform="translate(462 246)">${leaf}<path d="M-34 -6h68l-9 50h-50z" fill="#e57c41"/></g>`
+  :room(H)+desk(H)+put(262,272,.72,CAKE({mood:"smug",look:[1,0],la:[-250,-170],ra:[215,-215]}));
+ $("lines").replaceChildren(...PARTS.map((p,k)=>{const d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span"),t=document.createElement("p"),stop=picks[k]==="stop";d.className="line";
+  const z=p.loss?(stop?["Caught it","good"]:["Lost "+eur(p.loss),"bad"]):(stop?["20 minutes spent","bad"]:["Right to trust it","good"]);b.textContent=p.n;s.textContent=z[0];s.className=z[1];t.textContent=p.why+" ";
+  if(p.s){const a=document.createElement("a");a.href=p.s;a.target="_blank";a.rel="noopener";a.textContent=p.st;t.append(a)}d.append(b,s,t);return d}));lead()}
+function lead(){const r=result(),m=r.missed.length,q=Math.min(5000,Math.max(0,Math.round(Number($("quotes").value)||0))),f=$("firm").value.trim()||"This company",worst=[...r.missed].sort((a,b)=>b.loss-a.loss)[0];
+ $("l1").textContent=`${f}: ${q} quotes a month, missed ${m} of ${TRAPS} old prices. Came from: ${code||"no code"}.`;
+ $("l2").textContent="Next step: "+(q>=20&&m?"call this week and offer the handover.":q>=5?"send the film and offer the handover.":"don't call yet.");
+ $("l3").textContent=worst?`Ask first: "${worst.ask}"`:`Ask first: "You caught everything. How long does that take on a real 200-line quote?"`}
+$("play").onclick=()=>begin(true);$("calm").onclick=()=>begin(false);$("again").onclick=()=>begin(clock);
+$("send").onclick=()=>choose("send");$("stop").onclick=()=>choose("stop");
+$("share").onclick=()=>{const r=result(),b=$("share"),o="Copy a dare for a colleague",t=(r.missed.length?`Our old spreadsheet got ${r.missed.length} old prices past me and it's still here.`:"I got the old spreadsheet to leave.")+` Can you get rid of it? One Last Quote, 60 seconds: ${location.href.split("?")[0].split("#")[0]}`;const done=x=>{b.textContent=x;setTimeout(()=>b.textContent=o,1800)};try{navigator.clipboard.writeText(t).then(()=>done("Copied"),()=>prompt_(t))}catch{prompt_(t)}};
+const prompt_=t=>{$("sub").textContent=t};
+addEventListener("keydown",e=>{if(view!=="game"||e.repeat||e.target.tagName==="INPUT")return;if(e.key==="ArrowLeft")choose("send");if(e.key==="ArrowRight")choose("stop")});
+["firm","quotes"].forEach(x=>$(x).addEventListener("input",lead));
+const boot=d=>{if(!d||!d.view)return;({i,picks,left,clock,pos,mood}=d);from=pos;$("firm").value=d.firm;$("quotes").value=d.quotes;show(d.view);if(view==="game"){part();tick();t0=performance.now();stage(t0);run()}if(view==="end")draw()};
+$("s0").innerHTML=room(330)+desk(330)+put(370,300,.76,CAKE({mood:"worried",look:[1,0],la:[-40,-76],ra:[74,-76]}));
+window.claude?.hot?.snapshot?.(()=>({view,i,picks,left,clock,pos,mood,firm:$("firm").value,quotes:$("quotes").value}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script></body></html>
