@@ -1,4 +1,4 @@
-# Stress test of the campaign numbers. Run: python3 numbers.py
+# Stress test of the campaign numbers. Run: python3 campaign_numbers.py
 import random
 random.seed(1)
 CARDS,CARD,FILM,ADS,CHECK,CAKE,CAP=300,6,1000,500,200,55,5000
